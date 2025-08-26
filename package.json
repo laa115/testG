@@ -1,0 +1,20 @@
+{
+  "name": "the-last-of-guss",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev:backend": "yarn workspace backend dev",
+    "dev:frontend": "yarn workspace frontend dev",
+    "build:backend": "yarn workspace backend build",
+    "build:frontend": "yarn workspace frontend build",
+    "start:backend": "yarn workspace backend start",
+    "start:frontend": "yarn workspace frontend preview"
+  }
+}

@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String     @id @default(uuid())
+  username String     @unique
+  password String
+  role     UserRole   @default(SURVIVOR)
+  scores   Score[]
+  sessions Session[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Round {
+  id         String   @id @default(uuid())
+  startTime  DateTime
+  endTime    DateTime
+  status     RoundStatus @default(COOLDOWN)
+  scores     Score[]
+  totalScore Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Score {
+  id        String   @id @default(uuid())
+  userId    String
+  roundId   String
+  taps      Int      @default(0)
+  points    Int      @default(0)
+  user      User     @relation(fields: [userId], references: [id])
+  round     Round    @relation(fields: [roundId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, roundId])
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+enum UserRole {
+  ADMIN
+  SURVIVOR
+  NIKITA
+}
+
+enum RoundStatus {
+  COOLDOWN
+  ACTIVE
+  FINISHED
+}
